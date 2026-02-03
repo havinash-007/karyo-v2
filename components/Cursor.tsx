@@ -4,7 +4,7 @@ import { motion, useSpring } from 'framer-motion';
 export const Cursor: React.FC = () => {
   const [isHovered, setIsHovered] = useState(false);
   const [hoverText, setHoverText] = useState('');
-  
+
   // Smooth mouse movement
   const cursorX = useSpring(0, { stiffness: 500, damping: 28 });
   const cursorY = useSpring(0, { stiffness: 500, damping: 28 });
@@ -17,7 +17,7 @@ export const Cursor: React.FC = () => {
 
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      
+
       // Check for interactive elements
       if (target.closest('button') || target.closest('a') || target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') {
         setIsHovered(true);
@@ -56,11 +56,11 @@ export const Cursor: React.FC = () => {
     >
       <motion.div
         animate={{
-          scale: isHovered ? 2.5 : 1,
+          scale: isHovered ? 4 : 1,
           opacity: 1,
         }}
         transition={{ duration: 0.2 }}
-        className="w-4 h-4 bg-white rounded-full flex items-center justify-center overflow-hidden"
+        className="w-5 h-5 bg-white rounded-full flex items-center justify-center overflow-hidden"
       >
         {hoverText && (
           <span className="text-[4px] font-bold text-black uppercase tracking-tighter leading-none px-1 text-center">
@@ -68,12 +68,12 @@ export const Cursor: React.FC = () => {
           </span>
         )}
       </motion.div>
-      
+
       {/* Outer ring for subtle effect */}
-      <motion.div 
+      <motion.div
         animate={{
-            scale: isHovered ? 1.5 : 1.2,
-            opacity: isHovered ? 0.5 : 0
+          scale: isHovered ? 1.5 : 1.2,
+          opacity: isHovered ? 0.5 : 0
         }}
         className="absolute inset-0 rounded-full border border-white/50 w-full h-full"
       />
